@@ -13,7 +13,7 @@ export function SiteFooter() {
     <footer className="border-t border-white/10 bg-ink-800">
       <div className="shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Logo height={40} />
+          <Logo height={52} />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
             {site.tagline}. Η μηχανή σας φεύγει από εδώ όπως θα θέλαμε να φύγει η δική
             μας.

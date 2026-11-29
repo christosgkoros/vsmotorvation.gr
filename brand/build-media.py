@@ -3,6 +3,7 @@
 Παράγει το φωτογραφικό υλικό του site από τα βίντεο του συνεργείου.
 
   python3 brand/build-media.py [φάκελος_με_τα_mp4]
+  python3 brand/build-media.py --og     μόνο το og-image (π.χ. μετά από αλλαγή λογότυπου)
 
 Τι κάνει:
   - τραβάει καρέ από συγκεκριμένα timestamps
@@ -11,13 +12,14 @@
   - φτιάχνει ένα μικρό loop βίντεο για το hero + poster
   - φτιάχνει το og-image
 
-Απαιτεί: ffmpeg, pillow, numpy
+Απαιτεί: ffmpeg, pillow, numpy, pymupdf
 """
 import os
 import subprocess
 import sys
 
 import numpy as np
+import pymupdf
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -123,19 +125,30 @@ def main():
     size = os.path.getsize(os.path.join(OUT, "hero.mp4")) / 1024
     print(f"  hero.mp4             {size:.0f} KB")
 
-    # --- og image 1200x630 ---
+    og_image()
+
+
+def og_image():
+    """1200x630: η φωτογραφία του hero σκουρεμένη, με το λογότυπο στη μέση."""
+    os.makedirs(WORK, exist_ok=True)
     base = Image.open(os.path.join(OUT, "hero-m1000xr.jpg")).convert("RGB")
     og = crop_to(base, (1200, 630), 0.42).resize((1200, 630), Image.LANCZOS)
     shade = Image.new("RGB", (1200, 630), (10, 12, 16))
     og = Image.blend(og, shade, 0.55)
     logo_png = os.path.join(WORK, "og-logo.png")
-    sh("rsvg-convert", "-w", "760", os.path.join(ROOT, "public", "brand", "logo-dark.svg"),
-       "-o", logo_png)
+    page = pymupdf.open(os.path.join(ROOT, "public", "brand", "logo-dark.svg"))[0]
+    # Το οριζόντιο λογότυπο είναι πιο ψηλό από το παλιό (≈2.4:1), οπότε
+    # 680px πλάτος για να μείνει ανάσα πάνω-κάτω στα 630.
+    zoom = 680 / page.rect.width
+    page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), alpha=True).save(logo_png)
     logo = Image.open(logo_png).convert("RGBA")
-    og.paste(logo, ((1200 - logo.width) // 2, (630 - logo.height) // 2 - 26), logo)
+    og.paste(logo, ((1200 - logo.width) // 2, (630 - logo.height) // 2), logo)
     og.save(os.path.join(OUT, "og-image.jpg"), quality=88, optimize=True)
     print("  og-image.jpg         1200x630")
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--og"]:
+        og_image()
+    else:
+        main()

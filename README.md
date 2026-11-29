@@ -48,7 +48,9 @@ src/
     areas.ts            ⭐ οι περιοχές — κείμενο, αποστάσεις, διαδρομές
     seo.tsx             canonical, robots και structured data
 brand/
-  build-logo.py         ανακατασκευή λογότυπου από τη φωτογραφία
+  build-logo.py         εξαγωγή λογότυπου από το πρωτότυπο .ai
+  build-icons.py        favicons από το favicon.svg
+  source/               τα πρωτότυπα .ai του γραφίστα
   build-media.py        εξαγωγή φωτογραφιών/βίντεο από τα κλιπ
 public/
   brand/                λογότυπα (svg + png), favicons
@@ -59,33 +61,42 @@ public/
 
 ## Το λογότυπο
 
-Δεν υπήρχε διαθέσιμο vector αρχείο — μόνο μια φωτογραφία της οθόνης του
-Illustrator. Το `brand/build-logo.py`:
+Οι πηγές είναι τα πρωτότυπα αρχεία του γραφίστα, στο `brand/source/`:
 
-1. διορθώνει την προοπτική της φωτογραφίας (homography από 4 ευθείες της οθόνης)
-2. ξεχωρίζει τα χρώματα σε layers και ανακατασκευάζει γεωμετρικά το μπλε
-   παραλληλόγραμμο του σήματος
-3. κάνει vectorize με `potrace` και συνθέτει τα SVG
+| αρχείο | πρωτότυπο όνομα | περιεχόμενο |
+|---|---|---|
+| `vs-logo.ai` | `tshirt_stamp.ai` | το λογότυπο, κάθετη (σελ. 1) και οριζόντια (σελ. 2) διάταξη |
+| `piston-emblem.ai` | `pattern logo.ai` | η γροθιά που κρατάει πιστόνι-μπιέλα |
 
-Παράγει: `logo.svg` (ανοιχτό φόντο), `logo-dark.svg` (σκούρο), `logo-mono.svg`,
-`mark.svg` / `mark-dark.svg` (μόνο το VS), favicons και PNG exports.
+Τα `.ai` είναι PDF από μέσα. Το `brand/build-logo.py` διαβάζει τις διαδρομές
+με PyMuPDF και τις γράφει σε καθαρό SVG. Δεν γίνεται tracing, οπότε οι καμπύλες
+είναι ακριβώς αυτές που σχεδίασε ο γραφίστας.
 
-> **Αν βρεθεί το πρωτότυπο `vslogo13mb.ai`**, εξάγετέ το σε SVG και
-> αντικαταστήστε τα αρχεία στο `public/brand/`. Είναι reconstruction, όσο καλό
-> κι αν βγήκε — οι καμπύλες δεν είναι bit-για-bit οι αυθεντικές.
+Το V και το S του σήματος είναι **διάφανα** (τρύπες στα σχήματα) και παίρνουν
+το χρώμα του φόντου. Γι' αυτό τα κομμάτια που στο σκούρο φόντο είναι λευκά, στο
+ανοιχτό γίνονται ink.
 
-Χρώματα (μετρημένα από το πρωτότυπο, με white balance):
+Παράγει: `logo.svg` (ανοιχτό φόντο), `logo-dark.svg` (σκούρο), `logo-mono.svg`
+(currentColor), `logo-stacked.svg` / `logo-stacked-dark.svg` (κάθετο),
+`mark.svg` / `mark-dark.svg` (μόνο το VS), `favicon.svg`, `emblem.svg`
+και PNG exports. Το `npm run brand` τρέχει και τα favicons και το og-image.
 
-| | hex |
-|---|---|
-| VS Blue | `#2C5BBD` |
-| Bright (UI accent) | `#3D7BE8` |
-| Ink | `#16181D` |
-| Red (εναλλακτική έκδοση λογότυπου) | `#DC3A2B` |
+Το emblem (γροθιά-πιστόνι) μπαίνει στο «Ποιοι είμαστε» του `/to-synergeio`,
+δίπλα στο «Θα σου μιλήσει αυτός που θα πιάσει τη μηχανή». Είναι
+διακοσμητικό, όχι λογότυπο: δεν μπαίνει σε header, favicon ή og-image.
+
+Χρώματα (από το `.ai`, CMYK → sRGB με το ICC profile του αρχείου):
+
+| | CMYK | hex |
+|---|---|---|
+| VS Blue | 87/75/0/0 | `#3C55A6` |
+| Cream (emblem) | 15/13/21/0 | `#D7D2C4` |
+| Bright (UI accent) | — | `#3D7BE8` |
+| Ink | — | `#16181D` |
+| Red (εναλλακτική έκδοση λογότυπου) | — | `#DC3A2B` |
 
 ```bash
-brew install potrace librsvg
-python3 -m pip install pillow numpy scipy
+python3 -m pip install pymupdf pillow numpy
 npm run brand
 ```
 

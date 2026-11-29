@@ -10,9 +10,14 @@ type LogoProps = {
 };
 
 /**
- * Το λογότυπο είναι SVG στο /public/brand (δείτε brand/build-logo.py).
+ * Το λογότυπο είναι SVG στο /public/brand, εξαγμένο από το πρωτότυπο .ai
+ * του γραφίστα (δείτε brand/build-logo.py).
  * `dark` = για σκούρο φόντο, `light` = για ανοιχτό.
  */
+// Αναλογίες πλάτους/ύψους από τα viewBox των SVG.
+const LOGO_RATIO = 469.89 / 197.383;
+const MARK_RATIO = 261.843 / 197.383;
+
 export function Logo({ height = 36, variant = "dark", className }: LogoProps) {
   return (
     <img
@@ -21,7 +26,7 @@ export function Logo({ height = 36, variant = "dark", className }: LogoProps) {
       height={height}
       style={{ height }}
       className={className}
-      width={Math.round(height * 2.75)}
+      width={Math.round(height * LOGO_RATIO)}
     />
   );
 }
@@ -35,7 +40,7 @@ export function LogoMark({ height = 40, variant = "dark", className }: LogoProps
       height={height}
       style={{ height }}
       className={className}
-      width={Math.round(height * 0.72)}
+      width={Math.round(height * MARK_RATIO)}
     />
   );
 }

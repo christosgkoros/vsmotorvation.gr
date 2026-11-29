@@ -59,7 +59,7 @@ export function SiteHeader() {
     >
       <div className="shell flex h-16 items-center justify-between gap-4 sm:h-20">
         <Link href="/" aria-label={`${site.name} — αρχική`} className="shrink-0">
-          <Logo height={34} />
+          <Logo height={44} />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">

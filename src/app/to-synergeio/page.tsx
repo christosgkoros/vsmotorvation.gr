@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Phone, Star } from "lucide-react";
 
 import { Breadcrumbs, Media, NewTab, SlashRule } from "@/components/ui";
+import { asset } from "@/lib/asset";
 import { JsonLd, breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { gallery, people, site } from "@/lib/site";
 
@@ -72,15 +73,32 @@ export default function AboutPage() {
       {/* ── Ποιοι είμαστε ─────────────────────────────────────── */}
       <section className="border-b border-white/10 bg-ink-800">
         <div className="shell py-14 sm:py-20">
-          <p className="eyebrow">Ποιοι είμαστε</p>
-          <h2 className="mt-3 max-w-2xl text-3xl sm:text-4xl">
-            Θα σου μιλήσει αυτός που θα πιάσει τη μηχανή
-          </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">
-            Στα μεγάλα συνεργεία μιλάς με την υποδοχή, η μηχανή πάει πίσω και
-            κάποιος που δεν είδες ποτέ αποφασίζει τι θα γίνει. Εδώ είμαστε δύο
-            άτομα: αυτός που σε ακούει είναι αυτός που θα δουλέψει.
-          </p>
+          <div className="flex items-center justify-between gap-10">
+            <div>
+              <p className="eyebrow">Ποιοι είμαστε</p>
+              <h2 className="mt-3 max-w-2xl text-3xl sm:text-4xl">
+                Θα σου μιλήσει αυτός που θα πιάσει τη μηχανή
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">
+                Στα μεγάλα συνεργεία μιλάς με την υποδοχή, η μηχανή πάει πίσω και
+                κάποιος που δεν είδες ποτέ αποφασίζει τι θα γίνει. Εδώ είμαστε δύο
+                άτομα: αυτός που σε ακούει είναι αυτός που θα δουλέψει.
+              </p>
+            </div>
+            {/* Η γροθιά με το πιστόνι, από τον γραφίστα του λογότυπου: το
+                «motor» και το «motivation» του ονόματος σε ένα σχέδιο, και
+                κυριολεκτικά το χέρι που θα πιάσει τη μηχανή. Μόνο από md και
+                πάνω, όπου υπάρχει χώρος δίπλα στο κείμενο. */}
+            <img
+              src={asset("/brand/emblem.svg")}
+              alt=""
+              aria-hidden
+              width={224}
+              height={189}
+              loading="lazy"
+              className="hidden w-44 shrink-0 opacity-90 md:block lg:w-56"
+            />
+          </div>
 
           <dl className="mt-10 grid gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-2">
             {people.map((person) => (

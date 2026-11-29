@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "brand": "python3 brand/build-logo.py",
+    "brand": "python3 brand/build-logo.py && python3 brand/build-icons.py && python3 brand/build-media.py --og",
     "icons": "python3 brand/build-icons.py",
     "photos": "python3 brand/build-photos.py",
     "media": "python3 brand/build-media.py"

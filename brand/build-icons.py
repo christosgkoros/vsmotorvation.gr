@@ -4,9 +4,8 @@
 
   python3 brand/build-icons.py
 
-Γιατί χωριστό script: το build-logo.py χρειάζεται την αρχική φωτογραφία και
-βαριά dependencies (scipy) για να ξαναχαράξει το λογότυπο. Τα εικονίδια
-βγαίνουν από το ήδη commited SVG, οπότε τρέχει οποτεδήποτε.
+Τα εικονίδια βγαίνουν από το ήδη commited SVG (το γράφει το build-logo.py
+από το πρωτότυπο .ai), οπότε τρέχει οποτεδήποτε.
 
 Τι γράφει:
   public/favicon.ico            16/32/48 — το fallback που ζητάει ο browser
@@ -15,14 +14,14 @@
   public/brand/icon-512.png     Android, μεγάλα previews
   public/brand/apple-touch-icon.png  180x180, iOS home screen
 
-Το rsvg-convert ραστεροποιεί σε μεγάλο μέγεθος και το Pillow κατεβάζει με
+Το PyMuPDF ραστεροποιεί σε μεγάλο μέγεθος και το Pillow κατεβάζει με
 LANCZOS: στα 16px βγαίνει καθαρότερο απ' ό,τι αν ραστεροποιήσουμε απευθείας.
 
-Απαιτεί: librsvg (rsvg-convert), pillow
+Απαιτεί: pymupdf, pillow
 """
 import os
-import subprocess
 
+import pymupdf
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,10 +44,9 @@ def master(size=1024):
     """Ραστεροποιεί το SVG μία φορά, σε μέγεθος πολύ μεγαλύτερο απ' όλα τα target."""
     os.makedirs(WORK, exist_ok=True)
     path = os.path.join(WORK, f"master-{size}.png")
-    subprocess.run(
-        ["rsvg-convert", "-w", str(size), "-h", str(size), SRC, "-o", path],
-        check=True,
-    )
+    page = pymupdf.open(SRC)[0]
+    zoom = size / page.rect.width
+    page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), alpha=False).save(path)
     return Image.open(path).convert("RGB")
 
 
