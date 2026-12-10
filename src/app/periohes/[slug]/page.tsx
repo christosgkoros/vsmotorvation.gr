@@ -21,8 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return pageMeta({
     path: `/periohes/${area.slug}/`,
-    title:
-      area.seoTitle ?? `Συνεργείο Μοτοσυκλετών ${area.for} — Έδρα Ηλιούπολη`,
+    title: area.seoTitle ?? `Συνεργείο Μοτοσυκλετών ${area.for} — Έδρα Ηλιούπολη`,
     description:
       area.seoDescription ??
       `Εξυπηρετούμε ${area.in}: service, διάγνωση, φρένα, ελαστικά, προέλεγχος ` +
@@ -63,13 +62,13 @@ export default async function AreaPage({ params }: Params) {
             <MapPin className="h-4 w-4 shrink-0 text-vs-accent" aria-hidden />
             <span className="text-white">{fullAddress()}</span>
             {area.minutes > 0 && (
-              <span>· περίπου {area.minutes} λεπτά {area.from}</span>
+              <span>
+                · περίπου {area.minutes} λεπτά {area.from}
+              </span>
             )}
           </p>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">
-            {area.intro}
-          </p>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">{area.intro}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={`tel:${site.contact.phone}`} className="btn-primary">
@@ -84,7 +83,7 @@ export default async function AreaPage({ params }: Params) {
             >
               <MapPin className="h-4 w-4" aria-hidden />
               Οδηγίες πρόσβασης
-            <NewTab />
+              <NewTab />
             </a>
           </div>
         </div>
@@ -96,13 +95,9 @@ export default async function AreaPage({ params }: Params) {
           <div>
             <SlashRule />
             <h2 className="mt-6 text-3xl sm:text-4xl">
-              {area.minutes === 0
-                ? `Οι μηχανές ${area.in}`
-                : `Πώς έρχεστε ${area.from}`}
+              {area.minutes === 0 ? `Οι μηχανές ${area.in}` : `Πώς έρχεστε ${area.from}`}
             </h2>
-            <p className="mt-6 text-base leading-relaxed text-slate-400">
-              {area.local}
-            </p>
+            <p className="mt-6 text-base leading-relaxed text-slate-400">{area.local}</p>
 
             <dl className="mt-10 grid gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-3">
               <div className="bg-ink-800 p-6">
@@ -115,9 +110,7 @@ export default async function AreaPage({ params }: Params) {
               <div className="bg-ink-800 p-6">
                 <MapPin className="h-5 w-5 text-vs-accent" aria-hidden />
                 <dt className="label mt-4">Διαδρομή</dt>
-                <dd className="text-sm leading-relaxed text-slate-300">
-                  {area.via}
-                </dd>
+                <dd className="text-sm leading-relaxed text-slate-300">{area.via}</dd>
               </div>
               <div className="bg-ink-800 p-6">
                 <Clock className="h-5 w-5 text-vs-accent" aria-hidden />
@@ -144,9 +137,7 @@ export default async function AreaPage({ params }: Params) {
       {/* ── Υπηρεσίες ─────────────────────────────────────────── */}
       <section className="border-y border-white/10 bg-ink-800">
         <div className="shell py-14 sm:py-20">
-          <h2 className="text-2xl sm:text-3xl">
-            Τι κάνουμε για μηχανές {area.from}
-          </h2>
+          <h2 className="text-2xl sm:text-3xl">Τι κάνουμε για μηχανές {area.from}</h2>
           <ul className="mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <li key={service.slug}>
@@ -154,19 +145,16 @@ export default async function AreaPage({ params }: Params) {
                   href={`/ypiresies/#${service.slug}`}
                   className="group flex items-start gap-3 py-1.5 text-sm text-slate-300 transition hover:text-white"
                 >
-                  <Check
-                    className="mt-0.5 h-4 w-4 shrink-0 text-vs-accent"
-                    aria-hidden
-                  />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-vs-accent" aria-hidden />
                   {service.title}
                 </Link>
               </li>
             ))}
           </ul>
           <p className="mt-8 max-w-2xl text-sm leading-relaxed text-slate-400">
-            Αναλαμβάνουμε όλες τις μάρκες και όλες τις κατηγορίες — από scooter
-            και παπιά μέχρι naked, sport και adventure. Πρώτα ελέγχουμε, μετά
-            σας λέμε τι κοστίζει, και μόνο αφού συμφωνήσετε ξεκινάει η εργασία.
+            Αναλαμβάνουμε όλες τις μάρκες και όλες τις κατηγορίες — από scooter και παπιά μέχρι
+            naked, sport και adventure. Πρώτα ελέγχουμε, μετά σας λέμε τι κοστίζει, και μόνο αφού
+            συμφωνήσετε ξεκινάει η εργασία.
           </p>
         </div>
       </section>
@@ -207,12 +195,10 @@ export default async function AreaPage({ params }: Params) {
       <section className="border-t border-white/10 bg-vs-deep">
         <div className="shell flex flex-col items-start gap-6 py-14 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="text-2xl sm:text-3xl">
-              Μηχανή {area.in}; Πάρε μας τηλέφωνο
-            </h2>
+            <h2 className="text-2xl sm:text-3xl">Μηχανή {area.in}; Πάρε μας τηλέφωνο</h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-blue-100">
-              Πες μας τι μηχανή έχεις και τι σε απασχολεί. Κανονίζουμε πότε θα
-              την περάσεις από το συνεργείο.
+              Πες μας τι μηχανή έχεις και τι σε απασχολεί. Κανονίζουμε πότε θα την περάσεις από το
+              συνεργείο.
             </p>
           </div>
           <a

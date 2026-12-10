@@ -4,12 +4,7 @@ import { ArrowRight, MapPin, Phone } from "lucide-react";
 
 import { Breadcrumbs, Media } from "@/components/ui";
 import { areas } from "@/lib/areas";
-import {
-  JsonLd,
-  areaListSchema,
-  breadcrumbSchema,
-  pageMeta,
-} from "@/lib/seo";
+import { JsonLd, areaListSchema, breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
@@ -53,16 +48,12 @@ export default function AreasPage() {
             όλα τα νότια προάστια
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300">
-            Δεν έχουμε υποκαταστήματα. Είμαστε ένα συνεργείο, στη Λεωφόρο
-            Κυπρίων Ηρώων 73Β στην Ηλιούπολη, και μας βρίσκουν από όλη τη νότια
-            Αθήνα — από τον Νέο Κόσμο και το Παγκράτι μέχρι τη Γλυφάδα και το
-            Παλαιό Φάληρο. Διαλέξτε την περιοχή σας για να δείτε τη διαδρομή,
-            πόσο απέχετε και τι προσέχουμε στις μηχανές που έρχονται από εκεί.
+            Δεν έχουμε υποκαταστήματα. Είμαστε ένα συνεργείο, στη Λεωφόρο Κυπρίων Ηρώων 73Β στην
+            Ηλιούπολη, και μας βρίσκουν από όλη τη νότια Αθήνα — από τον Νέο Κόσμο και το Παγκράτι
+            μέχρι τη Γλυφάδα και το Παλαιό Φάληρο. Διαλέξτε την περιοχή σας για να δείτε τη
+            διαδρομή, πόσο απέχετε και τι προσέχουμε στις μηχανές που έρχονται από εκεί.
           </p>
-          <a
-            href={`tel:${site.contact.phone}`}
-            className="btn-primary mt-8"
-          >
+          <a href={`tel:${site.contact.phone}`} className="btn-primary mt-8">
             <Phone className="h-4 w-4" aria-hidden />
             {site.contact.phoneDisplay}
           </a>
@@ -78,16 +69,12 @@ export default function AreasPage() {
               className="group flex flex-col bg-ink-800 p-7 transition hover:bg-ink-700"
             >
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-xl not-italic text-white sm:text-2xl">
-                  {area.name}
-                </h2>
+                <h2 className="text-xl not-italic text-white sm:text-2xl">{area.name}</h2>
                 <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-400">
                   {area.minutes === 0 ? "η έδρα μας" : `~${area.minutes}′ μακριά`}
                 </span>
               </div>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
-                {area.intro}
-              </p>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">{area.intro}</p>
               <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-vs-accent">
                 Πρόσβαση & διαδρομή
                 <ArrowRight
@@ -103,13 +90,10 @@ export default function AreasPage() {
             href={`tel:${site.contact.phone}`}
             className="group flex flex-col bg-ink-800 p-7 transition hover:bg-ink-700"
           >
-            <h2 className="text-xl not-italic text-white sm:text-2xl">
-              Αλλού;
-            </h2>
+            <h2 className="text-xl not-italic text-white sm:text-2xl">Αλλού;</h2>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
-              Εξυπηρετούμε και γειτονικούς δήμους — Καισαριανή, Άγιο Δημήτριο,
-              Ταύρο, Βούλα, Βουλιαγμένη. Ένα τηλέφωνο και σας λέμε αν σας
-              βολεύει η διαδρομή.
+              Εξυπηρετούμε και γειτονικούς δήμους — Καισαριανή, Άγιο Δημήτριο, Ταύρο, Βούλα,
+              Βουλιαγμένη. Ένα τηλέφωνο και σας λέμε αν σας βολεύει η διαδρομή.
             </p>
             <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-vs-accent">
               <Phone className="h-3.5 w-3.5" aria-hidden />
@@ -124,8 +108,8 @@ export default function AreasPage() {
           <div>
             <h2 className="text-2xl sm:text-3xl">Η μοναδική μας διεύθυνση</h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
-              Λεωφόρος Κυπρίων Ηρώων 73Β, Ηλιούπολη — επί της λεωφόρου, με χώρο
-              να αφήσεις τη μηχανή.
+              Λεωφόρος Κυπρίων Ηρώων 73Β, Ηλιούπολη — επί της λεωφόρου, με χώρο να αφήσεις τη
+              μηχανή.
             </p>
           </div>
           <Link href="/epikoinonia/" className="btn-ghost shrink-0">

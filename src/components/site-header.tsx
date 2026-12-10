@@ -27,6 +27,8 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the mobile menu after navigation: the route change is the external event.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setOpen(false), [pathname]);
 
   /**
@@ -69,9 +71,7 @@ export function SiteHeader() {
               href={item.href}
               className={clsx(
                 "px-4 py-2 text-sm font-medium transition",
-                pathname === item.href
-                  ? "text-white"
-                  : "text-slate-300 hover:text-white",
+                pathname === item.href ? "text-white" : "text-slate-300 hover:text-white",
               )}
             >
               {item.label}

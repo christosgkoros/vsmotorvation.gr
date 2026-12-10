@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Gauge,
-  MessageSquareText,
-  Phone,
-  ShieldCheck,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, Gauge, MessageSquareText, Phone, ShieldCheck, Wrench } from "lucide-react";
 
 import { Hero } from "@/components/hero";
 import { Media, Section, SectionHead, SlashRule } from "@/components/ui";
@@ -76,7 +69,10 @@ const faq = [
   },
   {
     q: "Πώς κλείνω ραντεβού;",
-    a: "Τηλεφωνικά στο " + site.contact.phoneDisplay + ". Δεν έχουμε online κράτηση επίτηδες: προτιμάμε να ακούσουμε τι σας απασχολεί για να ξέρουμε πόσο χρόνο να κρατήσουμε για τη μηχανή σας.",
+    a:
+      "Τηλεφωνικά στο " +
+      site.contact.phoneDisplay +
+      ". Δεν έχουμε online κράτηση επίτηδες: προτιμάμε να ακούσουμε τι σας απασχολεί για να ξέρουμε πόσο χρόνο να κρατήσουμε για τη μηχανή σας.",
   },
   {
     q: "Ποιος θα δουλέψει στη μηχανή μου;",
@@ -133,9 +129,7 @@ export default function HomePage() {
               className="group relative flex flex-col bg-ink-700 p-7 transition hover:bg-ink-600"
             >
               <SlashRule className="transition-all group-hover:w-24" />
-              <h3 className="mt-5 text-xl not-italic sm:text-2xl">
-                {service.title}
-              </h3>
+              <h3 className="mt-5 text-xl not-italic sm:text-2xl">{service.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
                 {service.summary}
               </p>
@@ -154,12 +148,9 @@ export default function HomePage() {
             className="group relative flex flex-col bg-ink-700 p-7 transition hover:bg-ink-600"
           >
             <SlashRule className="transition-all group-hover:w-24" />
-            <h3 className="mt-5 text-xl not-italic sm:text-2xl">
-              Κάτι άλλο;
-            </h3>
+            <h3 className="mt-5 text-xl not-italic sm:text-2xl">Κάτι άλλο;</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
-              Πες μας τι σε απασχολεί. Αν δεν το κάνουμε εμείς, θα σου πούμε
-              ποιος το κάνει σωστά.
+              Πες μας τι σε απασχολεί. Αν δεν το κάνουμε εμείς, θα σου πούμε ποιος το κάνει σωστά.
             </p>
             <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-vs-accent">
               <Phone className="h-3.5 w-3.5" aria-hidden />
@@ -170,10 +161,7 @@ export default function HomePage() {
 
         <p className="mt-8 text-sm leading-relaxed text-slate-400">
           Στην Ηλιούπολη, εξυπηρετούμε όλα τα νότια προάστια —{" "}
-          <Link
-            href="/periohes/"
-            className="text-vs-accent underline-offset-4 hover:underline"
-          >
+          <Link href="/periohes/" className="text-vs-accent underline-offset-4 hover:underline">
             δες πόσο απέχεις
           </Link>
           .
@@ -203,9 +191,7 @@ export default function HomePage() {
               <div key={title} className="bg-ink-800 p-7">
                 <Icon className="h-7 w-7 text-vs-accent" aria-hidden />
                 <h3 className="mt-5 text-lg not-italic">{title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
-                  {text}
-                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{text}</p>
               </div>
             ))}
           </div>
@@ -214,21 +200,13 @@ export default function HomePage() {
 
       {/* ── Πώς δουλεύουμε ────────────────────────────────────── */}
       <Section tone="raised">
-        <SectionHead
-          eyebrow="Η διαδικασία"
-          title="Τέσσερα βήματα, καμία έκπληξη"
-          align="center"
-        />
+        <SectionHead eyebrow="Η διαδικασία" title="Τέσσερα βήματα, καμία έκπληξη" align="center" />
         <ol className="mt-14 grid gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
             <li key={step.n} className="bg-ink-700 p-7">
-              <span className="font-display text-4xl italic text-vs-accent">
-                {step.n}
-              </span>
+              <span className="font-display text-4xl italic text-vs-accent">{step.n}</span>
               <h3 className="mt-4 text-lg not-italic">{step.title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
-                {step.text}
-              </p>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{step.text}</p>
             </li>
           ))}
         </ol>
@@ -266,17 +244,12 @@ export default function HomePage() {
       {/* ── Συχνές ερωτήσεις ──────────────────────────────────── */}
       <Section id="syxnes-erotiseis">
         <JsonLd data={faqSchema(faq)} />
-        <SectionHead
-          eyebrow="Συχνές ερωτήσεις"
-          title="Ό,τι μας ρωτάνε πιο συχνά"
-        />
+        <SectionHead eyebrow="Συχνές ερωτήσεις" title="Ό,τι μας ρωτάνε πιο συχνά" />
         <dl className="mt-12 grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {faq.map((item) => (
             <div key={item.q}>
               <dt className="font-semibold text-white">{item.q}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-400">
-                {item.a}
-              </dd>
+              <dd className="mt-2 text-sm leading-relaxed text-slate-400">{item.a}</dd>
             </div>
           ))}
         </dl>
@@ -296,12 +269,10 @@ export default function HomePage() {
         <div className="shell relative flex flex-col items-start gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
             <Phone className="h-9 w-9 text-white/80" aria-hidden />
-            <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl">
-              Πάρε μας τηλέφωνο
-            </h2>
+            <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl">Πάρε μας τηλέφωνο</h2>
             <p className="mt-4 text-base leading-relaxed text-blue-100">
-              Πες μας τι μηχανή έχεις και τι σε απασχολεί, και κανονίζουμε πότε
-              θα την περάσεις από το συνεργείο.
+              Πες μας τι μηχανή έχεις και τι σε απασχολεί, και κανονίζουμε πότε θα την περάσεις από
+              το συνεργείο.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

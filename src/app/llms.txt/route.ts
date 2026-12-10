@@ -57,7 +57,9 @@ ${services
     (s) =>
       `### ${s.title}\n${s.summary}\n${s.bullets
         .map((b) => `- ${b}`)
-        .join("\n")}\nΕνδεικτικός χρόνος: ~${Math.round(s.minutes / 60)} ώρες.\n[Λεπτομέρειες](${site.url}/ypiresies/#${s.slug})`,
+        .join(
+          "\n",
+        )}\nΕνδεικτικός χρόνος: ~${Math.round(s.minutes / 60)} ώρες.\n[Λεπτομέρειες](${site.url}/ypiresies/#${s.slug})`,
   )
   .join("\n\n")}
 

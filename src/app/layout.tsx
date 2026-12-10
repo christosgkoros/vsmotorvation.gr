@@ -5,12 +5,7 @@ import { Analytics } from "@/components/analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { asset } from "@/lib/asset";
-import {
-  JsonLd,
-  canonical,
-  localBusinessSchema,
-  webSiteSchema,
-} from "@/lib/seo";
+import { JsonLd, canonical, localBusinessSchema, webSiteSchema } from "@/lib/seo";
 import { fullAddress, site } from "@/lib/site";
 
 import "./globals.css";

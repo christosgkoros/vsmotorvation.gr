@@ -5,3 +5,6 @@ brand/.work/
 *.tsbuildinfo
 .DS_Store
 .env*.local
+*.pem
+.env*
+!.env.example
