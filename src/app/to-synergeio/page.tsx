@@ -89,6 +89,8 @@ export default function AboutPage() {
                 «motor» και το «motivation» του ονόματος σε ένα σχέδιο, και
                 κυριολεκτικά το χέρι που θα πιάσει τη μηχανή. Μόνο από md και
                 πάνω, όπου υπάρχει χώρος δίπλα στο κείμενο. */}
+            {/* Static export with unoptimized images: next/image adds nothing for an SVG. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={asset("/brand/emblem.svg")}
               alt=""
