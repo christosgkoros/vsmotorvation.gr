@@ -1,0 +1,40 @@
+# Netlify: build, headers και cache του vsmotorvation.gr.
+# Το www και το http γυρίζουν ήδη με 301 στο https://vsmotorvation.gr από τις
+# ρυθμίσεις domain του Netlify, οπότε δεν χρειάζεται redirect εδώ.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+  # Η έκδοση του Node έρχεται από το .nvmrc.
+
+# Ασφάλεια, σε όλες τις σελίδες.
+# Το CSP επιτρέπει inline scripts: τα χρειάζεται το static export του Next και
+# η αρχικοποίηση του GA4. Κόβει όμως κάθε εξωτερική πηγή εκτός από το GA4 και
+# τον χάρτη της Google, και απαγορεύει το site μέσα σε iframe τρίτων.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+
+# Φωτογραφίες, βίντεο και λογότυπα: τα ονόματα δεν έχουν hash, οπότε μια
+# εβδομάδα και όχι immutable. Αν ξαναβγούν από τα scripts του brand/, οι
+# επισκέπτες τα παίρνουν το αργότερο σε μία εβδομάδα.
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# Τα αρχεία του Next έχουν hash στο όνομα: ασφαλές να μείνουν για πάντα.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
