@@ -71,8 +71,7 @@ export function Media({
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
-        // @ts-expect-error — έγκυρο HTML attribute, δεν είναι ακόμη στους τύπους
-        fetchpriority={priority ? "high" : undefined}
+        fetchPriority={priority ? "high" : undefined}
         className={clsx("h-full w-full object-cover", imgClassName)}
       />
     </picture>
