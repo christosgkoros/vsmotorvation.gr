@@ -39,13 +39,7 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbSchema(trail)} />
       <section className="relative overflow-hidden border-b border-white/10">
         <div className="absolute inset-0">
-          <Media
-            name="bike-on-lift"
-            alt=""
-            priority
-            imgClassName="opacity-25"
-            sizes="100vw"
-          />
+          <Media name="bike-on-lift" alt="" priority imgClassName="opacity-25" sizes="100vw" />
           <div
             aria-hidden
             className="absolute inset-0 bg-gradient-to-r from-ink-900 via-ink-900/85 to-ink-900/40"
@@ -60,11 +54,10 @@ export default function AboutPage() {
             από την αντιπροσωπεία
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300">
-            Το <strong className="font-semibold text-white">V</strong>ασίλης και
-            ο <strong className="font-semibold text-white">S</strong>τάθης — από
-            εκεί το {site.name}. Άνοιξαν το συνεργείο τον Ιούλιο του 2026, μετά
-            από χρόνια σε συνεργεία και πάνω από τέσσερα χρόνια στην
-            αντιπροσωπεία της Piaggio, για να δουλεύουν απευθείας με τον πελάτη
+            Το <strong className="font-semibold text-white">V</strong>ασίλης και ο{" "}
+            <strong className="font-semibold text-white">S</strong>τάθης — από εκεί το {site.name}.
+            Άνοιξαν το συνεργείο τον Ιούλιο του 2026, μετά από χρόνια σε συνεργεία και πάνω από
+            τέσσερα χρόνια στην αντιπροσωπεία της Piaggio, για να δουλεύουν απευθείας με τον πελάτη
             — χωρίς τα γρανάζια του μεγάλου συνεργείου ανάμεσα.
           </p>
         </div>
@@ -80,9 +73,9 @@ export default function AboutPage() {
                 Θα σου μιλήσει αυτός που θα πιάσει τη μηχανή
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">
-                Στα μεγάλα συνεργεία μιλάς με την υποδοχή, η μηχανή πάει πίσω και
-                κάποιος που δεν είδες ποτέ αποφασίζει τι θα γίνει. Εδώ είμαστε δύο
-                άτομα: αυτός που σε ακούει είναι αυτός που θα δουλέψει.
+                Στα μεγάλα συνεργεία μιλάς με την υποδοχή, η μηχανή πάει πίσω και κάποιος που δεν
+                είδες ποτέ αποφασίζει τι θα γίνει. Εδώ είμαστε δύο άτομα: αυτός που σε ακούει είναι
+                αυτός που θα δουλέψει.
               </p>
             </div>
             {/* Η γροθιά με το πιστόνι, από τον γραφίστα του λογότυπου: το
@@ -111,18 +104,15 @@ export default function AboutPage() {
                   </span>
                   <span className="label mt-2 block">{person.role}</span>
                 </dt>
-                <dd className="mt-3 text-sm leading-relaxed text-slate-400">
-                  {person.bio}
-                </dd>
+                <dd className="mt-3 text-sm leading-relaxed text-slate-400">{person.bio}</dd>
               </div>
             ))}
           </dl>
 
           <p className="mt-8 max-w-2xl text-sm leading-relaxed text-slate-400">
-            Η εμπειρία στην αντιπροσωπεία σημαίνει δουλειά με προδιαγραφές
-            κατασκευαστή, επίσημα διαγνωστικά και διαδικασίες που δεν
-            παρακάμπτονται. Αυτά τα κρατήσαμε. Αφήσαμε πίσω την αναμονή, τα
-            τυποποιημένα πακέτα και το να μη μιλάει κανείς στον πελάτη.
+            Η εμπειρία στην αντιπροσωπεία σημαίνει δουλειά με προδιαγραφές κατασκευαστή, επίσημα
+            διαγνωστικά και διαδικασίες που δεν παρακάμπτονται. Αυτά τα κρατήσαμε. Αφήσαμε πίσω την
+            αναμονή, τα τυποποιημένα πακέτα και το να μη μιλάει κανείς στον πελάτη.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
@@ -133,7 +123,7 @@ export default function AboutPage() {
             >
               <Star className="h-4 w-4" aria-hidden />
               Διάβασε τις {site.reviews.count} κριτικές μας
-            <NewTab />
+              <NewTab />
             </a>
             <p className="text-sm text-slate-400">
               <span className="font-semibold text-white">
@@ -152,14 +142,13 @@ export default function AboutPage() {
             <h2 className="mt-6 text-3xl sm:text-4xl">Όλες οι μάρκες, μία λογική</h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-400">
               <p>
-                Αναλαμβάνουμε κάθε μάρκα και κατηγορία — από naked και sport
-                μέχρι adventure και scooter. Διαγνωστικά, ειδικά εργαλεία και
-                εμπειρία που καλύπτουν ό,τι μπαίνει στον ανυψωτήρα.
+                Αναλαμβάνουμε κάθε μάρκα και κατηγορία — από naked και sport μέχρι adventure και
+                scooter. Διαγνωστικά, ειδικά εργαλεία και εμπειρία που καλύπτουν ό,τι μπαίνει στον
+                ανυψωτήρα.
               </p>
               <p>
-                Αυτό σημαίνει ότι δεν μαθαίνουμε πάνω στη μηχανή σου. Ξέρουμε τι
-                σπάει, τι αντέχει και τι αξίζει να προλάβεις πριν σε αφήσει στον
-                δρόμο.
+                Αυτό σημαίνει ότι δεν μαθαίνουμε πάνω στη μηχανή σου. Ξέρουμε τι σπάει, τι αντέχει
+                και τι αξίζει να προλάβεις πριν σε αφήσει στον δρόμο.
               </p>
             </div>
 
@@ -169,9 +158,7 @@ export default function AboutPage() {
                   <dt className="font-display text-lg font-bold uppercase italic text-white">
                     {v.title}
                   </dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-slate-400">
-                    {v.text}
-                  </dd>
+                  <dd className="mt-2 text-sm leading-relaxed text-slate-400">{v.text}</dd>
                 </div>
               ))}
             </dl>
@@ -185,11 +172,7 @@ export default function AboutPage() {
                   i === 0 ? "col-span-2 aspect-[4/3]" : "aspect-square"
                 }`}
               >
-                <Media
-                  name={item.src}
-                  alt={item.alt}
-                  sizes="(min-width: 1024px) 30vw, 50vw"
-                />
+                <Media name={item.src} alt={item.alt} sizes="(min-width: 1024px) 30vw, 50vw" />
               </figure>
             ))}
           </div>
@@ -201,14 +184,11 @@ export default function AboutPage() {
           <div>
             <h2 className="text-2xl sm:text-3xl">Έλα να τα πούμε από κοντά</h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
-              Πάρε ένα τηλέφωνο, πέρνα από τον χώρο, δες πού θα μπει η μηχανή σου
-              και ρώτησε ό,τι θες.
+              Πάρε ένα τηλέφωνο, πέρνα από τον χώρο, δες πού θα μπει η μηχανή σου και ρώτησε ό,τι
+              θες.
             </p>
           </div>
-          <a
-            href={`tel:${site.contact.phone}`}
-            className="btn-primary shrink-0"
-          >
+          <a href={`tel:${site.contact.phone}`} className="btn-primary shrink-0">
             <Phone className="h-4 w-4" aria-hidden />
             {site.contact.phoneDisplay}
           </a>

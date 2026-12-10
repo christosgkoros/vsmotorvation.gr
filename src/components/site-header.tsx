@@ -71,9 +71,7 @@ export function SiteHeader() {
               href={item.href}
               className={clsx(
                 "px-4 py-2 text-sm font-medium transition",
-                pathname === item.href
-                  ? "text-white"
-                  : "text-slate-300 hover:text-white",
+                pathname === item.href ? "text-white" : "text-slate-300 hover:text-white",
               )}
             >
               {item.label}

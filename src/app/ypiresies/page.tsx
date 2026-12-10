@@ -30,13 +30,9 @@ export default function ServicesPage() {
             Υπηρεσίες συνεργείου μοτοσυκλετών
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">
-            Δεν κάνουμε τα πάντα για όλους. Κάνουμε μοτοσυκλέτα, καλά. Δες τι
-            περιλαμβάνει κάθε δουλειά και τι να περιμένεις. Εξυπηρετούμε
-            Ηλιούπολη και όλα τα{" "}
-            <Link
-              href="/periohes/"
-              className="text-vs-accent underline-offset-4 hover:underline"
-            >
+            Δεν κάνουμε τα πάντα για όλους. Κάνουμε μοτοσυκλέτα, καλά. Δες τι περιλαμβάνει κάθε
+            δουλειά και τι να περιμένεις. Εξυπηρετούμε Ηλιούπολη και όλα τα{" "}
+            <Link href="/periohes/" className="text-vs-accent underline-offset-4 hover:underline">
               νότια προάστια
             </Link>
             .
@@ -56,9 +52,7 @@ export default function ServicesPage() {
                 {String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
               </p>
               <h2 className="mt-3 text-3xl sm:text-4xl">{service.title}</h2>
-              <p className="mt-5 text-base leading-relaxed text-slate-400">
-                {service.summary}
-              </p>
+              <p className="mt-5 text-base leading-relaxed text-slate-400">{service.summary}</p>
 
               <ul className="mt-7 space-y-3">
                 {service.bullets.map((bullet) => (
@@ -81,7 +75,9 @@ export default function ServicesPage() {
             </div>
 
             {service.image && (
-              <div className={`slash aspect-[4/3] overflow-hidden ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+              <div
+                className={`slash aspect-[4/3] overflow-hidden ${i % 2 === 1 ? "lg:order-1" : ""}`}
+              >
                 <Media
                   name={service.image}
                   alt={service.title}
@@ -97,8 +93,8 @@ export default function ServicesPage() {
         <div className="shell py-14 text-center sm:py-20">
           <h2 className="text-2xl sm:text-3xl">Δεν βρήκες αυτό που ψάχνεις;</h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-400">
-            Πάρε μας ένα τηλέφωνο και πες μας τι θέλεις. Αν δεν το κάνουμε εμείς, θα
-            σου πούμε ποιος το κάνει σωστά.
+            Πάρε μας ένα τηλέφωνο και πες μας τι θέλεις. Αν δεν το κάνουμε εμείς, θα σου πούμε ποιος
+            το κάνει σωστά.
           </p>
           <Link href="/epikoinonia/" className="btn-ghost mt-8">
             Επικοινωνία

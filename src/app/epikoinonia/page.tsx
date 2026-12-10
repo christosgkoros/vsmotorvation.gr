@@ -26,16 +26,11 @@ export default function ContactPage() {
         <div className="shell py-12 sm:py-20">
           <Breadcrumbs trail={trail} />
           <p className="eyebrow mt-6">Επικοινωνία</p>
-          <h1 className="mt-3 max-w-3xl text-4xl sm:text-5xl lg:text-6xl">
-            Πού θα μας βρεις
-          </h1>
+          <h1 className="mt-3 max-w-3xl text-4xl sm:text-5xl lg:text-6xl">Πού θα μας βρεις</h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">
-            Το συνεργείο είναι στη Λεωφόρο Κυπρίων Ηρώων 73Β στην Ηλιούπολη, επί
-            της λεωφόρου. Εξυπηρετούμε όλα τα νότια προάστια — δες{" "}
-            <Link
-              href="/periohes/"
-              className="text-vs-accent underline-offset-4 hover:underline"
-            >
+            Το συνεργείο είναι στη Λεωφόρο Κυπρίων Ηρώων 73Β στην Ηλιούπολη, επί της λεωφόρου.
+            Εξυπηρετούμε όλα τα νότια προάστια — δες{" "}
+            <Link href="/periohes/" className="text-vs-accent underline-offset-4 hover:underline">
               πόσο απέχεις από εμάς
             </Link>
             .
@@ -85,7 +80,7 @@ export default function ContactPage() {
                   {fullAddress()}
                 </span>
               </span>
-            <NewTab />
+              <NewTab />
             </a>
 
             <a
@@ -101,7 +96,7 @@ export default function ContactPage() {
                   Δες μας στους Χάρτες Google
                 </span>
               </span>
-            <NewTab />
+              <NewTab />
             </a>
 
             {site.social.facebook && (
@@ -118,7 +113,7 @@ export default function ContactPage() {
                     VS Motorvation
                   </span>
                 </span>
-              <NewTab />
+                <NewTab />
               </a>
             )}
           </div>
@@ -140,8 +135,8 @@ export default function ContactPage() {
           <div>
             <h2 className="text-lg not-italic">Θες να έρθεις;</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-400">
-              Πάρε πρώτα ένα τηλέφωνο, να κανονίσουμε πότε θα φέρεις τη μηχανή
-              και να μη σε ταλαιπωρήσουμε με αναμονή.
+              Πάρε πρώτα ένα τηλέφωνο, να κανονίσουμε πότε θα φέρεις τη μηχανή και να μη σε
+              ταλαιπωρήσουμε με αναμονή.
             </p>
             <a href={`tel:${site.contact.phone}`} className="btn-primary mt-5">
               <Phone className="h-4 w-4" aria-hidden />

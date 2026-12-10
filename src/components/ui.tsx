@@ -17,11 +17,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={clsx(
-        "py-16 sm:py-24",
-        tone === "raised" && "bg-ink-800",
-        className,
-      )}
+      className={clsx("py-16 sm:py-24", tone === "raised" && "bg-ink-800", className)}
     >
       <div className="shell">{children}</div>
     </section>
@@ -40,17 +36,10 @@ export function SectionHead({
   align?: "left" | "center";
 }) {
   return (
-    <div
-      className={clsx(
-        "max-w-2xl",
-        align === "center" && "mx-auto text-center",
-      )}
-    >
+    <div className={clsx("max-w-2xl", align === "center" && "mx-auto text-center")}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl">{title}</h2>
-      {intro && (
-        <p className="mt-4 text-base leading-relaxed text-slate-400">{intro}</p>
-      )}
+      {intro && <p className="mt-4 text-base leading-relaxed text-slate-400">{intro}</p>}
     </div>
   );
 }
@@ -92,20 +81,11 @@ export function Media({
 
 /** Λεπτή διαγώνια λωρίδα — το μοτίβο του σήματος, ως διαχωριστικό. */
 export function SlashRule({ className }: { className?: string }) {
-  return (
-    <div
-      aria-hidden
-      className={clsx("h-1 w-16 skew-x-[-20deg] bg-vs-blue", className)}
-    />
-  );
+  return <div aria-hidden className={clsx("h-1 w-16 skew-x-[-20deg] bg-vs-blue", className)} />;
 }
 
 /** Breadcrumbs — τα ορατά· το αντίστοιχο schema φτιάχνεται στο lib/seo. */
-export function Breadcrumbs({
-  trail,
-}: {
-  trail: { name: string; path: string }[];
-}) {
+export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[] }) {
   const last = trail.length - 1;
   return (
     <nav aria-label="Διαδρομή" className="text-xs text-slate-400">
@@ -118,10 +98,7 @@ export function Breadcrumbs({
               </span>
             ) : (
               <>
-                <Link
-                  href={item.path}
-                  className="inline-block py-1.5 transition hover:text-white"
-                >
+                <Link href={item.path} className="inline-block py-1.5 transition hover:text-white">
                   {item.name}
                 </Link>
                 <span aria-hidden>/</span>

@@ -15,8 +15,7 @@ export function SiteFooter() {
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo height={52} />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
-            {site.tagline}. Η μηχανή σας φεύγει από εδώ όπως θα θέλαμε να φύγει η δική
-            μας.
+            {site.tagline}. Η μηχανή σας φεύγει από εδώ όπως θα θέλαμε να φύγει η δική μας.
           </p>
           {site.social.facebook && (
             <a
@@ -27,7 +26,7 @@ export function SiteFooter() {
             >
               <Facebook className="h-4 w-4" aria-hidden />
               Facebook
-            <NewTab />
+              <NewTab />
             </a>
           )}
         </div>
@@ -78,7 +77,7 @@ export function SiteFooter() {
               >
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                 {fullAddress()}
-              <NewTab />
+                <NewTab />
               </a>
             </li>
           </ul>
