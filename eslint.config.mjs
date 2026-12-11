@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Worktrees of other agent sessions, each with its own node_modules.
+    ".claude/worktrees/**",
   ]),
 ]);
 
