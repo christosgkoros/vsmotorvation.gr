@@ -18,13 +18,16 @@ const pages = [
 
 export const dynamic = "force-static";
 
+/**
+ * Χωρίς `lastModified`: το περιεχόμενο κάθε σελίδας έρχεται κυρίως από τα
+ * κοινά `site.ts` και `areas.ts`, οπότε δεν υπάρχει αξιόπιστη ημερομηνία ανά
+ * σελίδα. Η ημερομηνία του build θα έλεγε σε κάθε deploy ότι άλλαξαν όλες, και
+ * η Google αγνοεί το `lastmod` όταν δεν είναι ακριβές. Έτσι το sitemap.xml
+ * μένει ίδιο από build σε build όταν δεν αλλάζουν οι σελίδες.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Σταθερή ημερομηνία ανά build· αλλιώς κάθε build δείχνει «άλλαξαν όλα».
-  const lastModified = new Date();
-
   return pages.map(({ path, priority }) => ({
     url: `${site.url}${path}`,
-    lastModified,
     changeFrequency: "monthly" as const,
     priority,
   }));
