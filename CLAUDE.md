@@ -11,33 +11,34 @@ Marketing site for **VS Motorvation**, a motorcycle workshop in Ilioupoli (Athen
 - Python scripts in `brand/` produce the logo, icons and media in `public/` (see the README)
 - Node version is pinned in `.nvmrc`; npm is the package manager
 - Production is Netlify, auto-deployed on every push to `main`
-- No tests yet
+- Vitest for tests (`*.test.ts` next to the code they test, `node` environment)
 
 ## Commands
 
-| Task                                        | Command                               |
-| ------------------------------------------- | ------------------------------------- |
-| Dev server                                  | `npm run dev` (http://localhost:3000) |
-| All checks (run before saying you are done) | `npm run check`                       |
-| Types                                       | `npm run typecheck`                   |
-| Lint                                        | `npm run lint`                        |
-| Format                                      | `npm run format`                      |
-| Production build (static export to `out/`)  | `npm run build`                       |
-| Regenerate logo, icons and og-image         | `npm run brand` (needs Python deps)   |
+| Task                                        | Command                                  |
+| ------------------------------------------- | ---------------------------------------- |
+| Dev server                                  | `npm run dev` (http://localhost:3000)    |
+| All checks (run before saying you are done) | `npm run check`                          |
+| Tests                                       | `npm test` (watch: `npm run test:watch`) |
+| Types                                       | `npm run typecheck`                      |
+| Lint                                        | `npm run lint`                           |
+| Format                                      | `npm run format`                         |
+| Production build (static export to `out/`)  | `npm run build`                          |
+| Regenerate logo, icons and og-image         | `npm run brand` (needs Python deps)      |
 
 ## How to work in this repo
 
 1. **Work comes from GitHub issues labelled `task`.** Read the issue's acceptance criteria and out-of-scope list before starting.
 2. **Plan first** for anything bigger than a small fix: list the files you will touch and how you will verify, and get the plan approved.
 3. **One task, one branch, one PR.** Branch names: `feat/…`, `fix/…`, `chore/…`. Never commit straight to `main`: merging to `main` deploys to production.
-4. **Tests come with the change** once a test runner exists. Until then, say in the PR how you verified the change.
+4. **Tests come with the change.** New behaviour gets a test; a bug fix gets a test that failed before the fix. Data rules (areas, sitemap, structured data, `/llms.txt`) have tests; keep them passing and extend them.
 5. **Verify UI changes in a browser.** Start the dev server, look at the page on desktop and mobile widths, check the console for errors.
 6. **Keep changes small.** If a task grows past ~400 changed lines, stop and propose splitting it.
 
 ## Definition of done
 
 - `npm run check` passes and `npm run build` succeeds
-- New or changed behaviour is covered by tests, where a runner exists
+- New or changed behaviour is covered by tests
 - UI changes were checked in a browser
 - The PR description says what changed, why, and how it was verified (use the PR template)
 

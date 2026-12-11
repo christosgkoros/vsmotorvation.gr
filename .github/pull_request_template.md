@@ -8,5 +8,5 @@ Closes #
 
 - [ ] `npm run check` passes
 - [ ] `npm run build` succeeds
-- [ ] Tests added or updated for new behaviour (once a test runner exists)
+- [ ] Tests added or updated for new behaviour
 - [ ] UI checked in a browser, desktop and mobile widths (if UI changed)
