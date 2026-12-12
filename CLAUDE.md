@@ -60,6 +60,14 @@ Marketing site for **VS Motorvation**, a motorcycle workshop in Ilioupoli (Athen
 
 This Next.js version may differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing Next-specific code, and heed deprecation notices.
 
+## Unattended runs (the Agent workflow)
+
+`.github/workflows/agent.yml` picks up open `task` issues that the owner opened, one at a time, and runs Claude on them with no one watching. When you run there:
+
+- Nobody approves a plan: write it in the PR description instead of waiting.
+- Work on the branch you were given, open the PR with `Closes #<issue>`, and fill in the PR template honestly. A PR that passes CI is merged without review.
+- If the task is unclear, too big for one PR, or needs changes to `.github/`, `.claude/`, this file or secrets, comment on the issue and stop instead.
+
 ## Boundaries
 
 - Do not read or edit `.env`, `.env.local` or other real secret files.
